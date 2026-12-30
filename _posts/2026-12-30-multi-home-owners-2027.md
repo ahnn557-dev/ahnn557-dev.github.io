@@ -64,7 +64,7 @@ The two averages are far apart because each institution uses its own sample and 
 | 2028 | ₩245m | +₩27m |
 | 2029 | ₩300m | +₩82m |
 
-So how much would the price have to rise to make waiting worthwhile? I compare selling at the start of 2027 with waiting. Cash from the sale and the jeonse deposit both earn the November average [time deposit rate](https://ecos.bok.or.kr) of 3.69%, before tax. The table leaves out property tax of about ₩2.8m a year for the owner who waits. Adding it raises the break-even to 8.3% for 2028 and about 29% for 2029.
+So how much would the price have to rise to make waiting worthwhile? I compare selling at the start of 2027 with waiting. Cash from the sale and the jeonse deposit both earn the November average [time deposit rate](https://ecos.bok.or.kr) of 3.69% before tax, or 3.12% after tax. The owner who waits also pays about ₩2.8m a year in property tax.
 
 | Sell at the start of | Price rise needed to break even |
 | --- | --- |
