@@ -2,6 +2,7 @@
 title: Checking an AI answer against the source
 description: "A format that keeps the question, answer, check and correction in view."
 category: ai
+thumb: ai-check
 sample: true
 ---
 ## What I wanted to find out

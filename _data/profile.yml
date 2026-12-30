@@ -1,5 +1,7 @@
 # Empty fields are not shown on the site.
 name: ""
 intro: ""
-email: ""
+# Path of a PDF in this repository, for example /assets/resume.pdf
+resume: ""
 linkedin: ""
+email: ""

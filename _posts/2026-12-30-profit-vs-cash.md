@@ -2,6 +2,7 @@
 title: When profit and cash flow disagree
 description: How to read a company that earns a profit while its cash shrinks.
 category: stocks
+thumb: profit-cash
 sample: true
 ---
 Operating profit is recorded when a sale is made. Cash arrives when the customer pays. The two often move apart.

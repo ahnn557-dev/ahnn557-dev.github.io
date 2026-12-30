@@ -2,6 +2,7 @@
 title: How to read a Korean tax amendment
 description: Check the stage and the effective date before the headline.
 category: tax
+thumb: tax-stages
 sample: true
 ---
 Tax news can make a proposal sound like settled law. Reading in this order helps keep the two apart.

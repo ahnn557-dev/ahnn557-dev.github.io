@@ -2,12 +2,13 @@
 layout: default
 ---
 {% assign t = site.data.ui %}{% assign p = site.data.profile %}
-<section class="hero"><div class="heroText"><h1>{{ t.title }}</h1><p>{{ t.lead }}</p></div>
+<section class="hero"><div class="heroText"><h1>{{ t.title }}</h1><p>{{ t.lead }}</p>
+{% if p.name != "" or site.show_blanks %}<div class="me">{% if p.name != "" %}<p><strong>{{ p.name }}</strong></p>{% if p.intro != "" %}<p>{{ p.intro }}</p>{% endif %}{% else %}<p><span class="blank">Your name</span></p><p><span class="blank">One or two lines about you: what you study and the work you want</span></p>{% endif %}
+<p class="links">{% if p.resume != "" %}<a class="btn" href="{{ p.resume | relative_url }}">Resume</a>{% elsif site.show_blanks %}<span class="btn blank">Resume</span>{% endif %}{% if p.linkedin != "" %}<a class="btn" href="{{ p.linkedin }}">LinkedIn</a>{% elsif site.show_blanks %}<span class="btn blank">LinkedIn</span>{% endif %}{% if p.email != "" %}<a class="btn" href="mailto:{{ p.email }}">Email</a>{% endif %}</p></div>{% endif %}</div>
 <p class="ledger">{{ t.statement }}</p></section>
 <section class="index"><h2 class="vh">{{ t.posts }}</h2>
 {% for c in site.data.categories %}{% assign list = site.posts | where: "category", c.id %}
 <div class="row"><div><h3>{{ c.name }}</h3><p>{{ c.description }}</p></div>
-<ul>{% for post in list %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><p>{{ post.description }}</p><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></li>{% endfor %}{% if list.size == 0 %}<li class="none">{{ t.empty }}</li>{% endif %}</ul></div>
+<ul>{% for post in list %}<li>{% if post.thumb %}{% include thumbs/{{ post.thumb }}.svg %}{% endif %}<div><a href="{{ post.url | relative_url }}">{{ post.title }}</a><p>{{ post.description }}</p><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></div></li>{% endfor %}{% if list.size == 0 %}<li class="none">{{ t.empty }}</li>{% endif %}</ul></div>
 {% endfor %}</section>
 <section class="ai"><h2>{{ t.ai_title }}</h2><ol>{% for a in t.ai %}<li><h3>{{ a[0] }}</h3><p>{{ a[1] }}</p></li>{% endfor %}</ol></section>
-{% if p.name != "" %}<section class="about"><h2>{{ t.about }}</h2><div><p><strong>{{ p.name }}</strong></p><p>{{ p.intro }}</p><p>{% if p.email != "" %}<a href="mailto:{{ p.email }}">{{ p.email }}</a> {% endif %}{% if p.linkedin != "" %}<a href="{{ p.linkedin }}">LinkedIn</a>{% endif %}</p></div></section>{% endif %}
