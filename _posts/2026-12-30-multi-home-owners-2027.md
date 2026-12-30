@@ -134,7 +134,7 @@ Before choosing, check these:
 
 - **Rent above ₩20m a year.** The 14% option disappears, and the rent is added to other income.
 - **Tax on jeonse too.** Since 2026, some owners of two expensive homes [pay tax on deemed rent](https://www.heraldk.com/article/2026021118223119832). It applies when the homes have official values above ₩1.2bn and the deposits total more than ₩1.2bn. This example is below that line.
-- **An existing tenant.** Turning jeonse into rent at renewal [needs the tenant's agreement](https://www.korea.kr/news/policyNewsView.do?newsId=148877114), and the conversion rate is capped at the base rate plus 2 points, now 5.25%.
+- **An existing tenant.** Turning jeonse into rent at renewal [needs the tenant's agreement](https://www.korea.kr/news/policyNewsView.do?newsId=148877114), and the conversion rate is [capped at the base rate plus 2 points](https://www.moleg.go.kr/lawinfo/nwLwAnInfo.mo?cs_seq=425261), now 5.25%.
 - **Risk.** A jeonse deposit is a debt that must be returned, even if deposits fall. Monthly rent brings empty months and late payments.
 
 ## Conclusion
