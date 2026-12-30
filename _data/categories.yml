@@ -2,4 +2,3 @@
 - {id: economy, name: Economy, description: "Rates, currency and prices"}
 - {id: tax, name: Tax law, description: Amendments and worked cases}
 - {id: policy, name: Politics and society, description: What policy does to firms and households}
-- {id: ai, name: AI work log, description: "Questions, checks and corrections"}

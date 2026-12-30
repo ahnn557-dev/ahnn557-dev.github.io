@@ -6,7 +6,7 @@ Source of the blog at [ahnn557-dev.github.io](https://ahnn557-dev.github.io): no
 
 1. Create `_posts/YYYY-MM-DD-short-name.md`.
 2. Copy the block between the `---` lines from an existing post and change the title and description.
-3. Set `category` to `stocks`, `economy`, `tax`, `policy` or `ai`.
+3. Set `category` to `stocks`, `economy`, `tax` or `policy`.
 4. Remove `sample: true` once a draft is finished.
 
 Screenshots go in `assets/captures/` and are placed with `![Description](/assets/captures/file.png)`.
