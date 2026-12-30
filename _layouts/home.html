@@ -11,4 +11,3 @@ layout: default
 <div class="row"><div><h3>{{ c.name }}</h3><p>{{ c.description }}</p></div>
 <ul>{% for post in list %}<li>{% if post.thumb %}{% include thumbs/{{ post.thumb }}.svg %}{% endif %}<div><a href="{{ post.url | relative_url }}">{{ post.title }}</a><p>{{ post.description }}</p><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></div></li>{% endfor %}{% if list.size == 0 %}<li class="none">{{ t.empty }}</li>{% endif %}</ul></div>
 {% endfor %}</section>
-<section class="ai"><h2>{{ t.ai_title }}</h2><ol>{% for a in t.ai %}<li><h3>{{ a[0] }}</h3><p>{{ a[1] }}</p></li>{% endfor %}</ol></section>
