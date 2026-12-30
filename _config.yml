@@ -1,0 +1,13 @@
+title: The Link Between Business and Society
+description: Notes on Korean stocks, the economy, tax law and public policy
+url: https://ahnn557-dev.github.io
+baseurl: ""
+lang: en
+timezone: Asia/Seoul
+future: true
+markdown: kramdown
+plugins: [jekyll-seo-tag, jekyll-feed]
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, permalink: "/:title/"}
