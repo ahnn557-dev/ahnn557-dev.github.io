@@ -1,0 +1,14 @@
+<figure class="chart" id="buyMonth">
+<figcaption>Return by December 30, 2026, for KOSPI shares bought on the first trading day of each month</figcaption>
+<div class="plot" style="padding-top:8px"><svg role="img" aria-label="Bought in January, plus 20.1 percent; February, plus 4.6 percent. Every later month shows a loss, the largest for June at minus 41.1 percent."></svg></div>
+<p class="src">Percent, index change only, without dividends or costs. Calculated from closing prices in Bank of Korea <a href="https://ecos.bok.or.kr">ECOS</a>, table 802Y001.</p>
+</figure>
+<script>
+{
+const d=[["Jan", 20.1], ["Feb", 4.6], ["Mar", -10.6], ["Apr", -5.5], ["May", -25.4], ["Jun", -41.1], ["Jul", -37.6], ["Aug", -17.3], ["Sep", -24.3], ["Oct", -25.7], ["Nov", -11.6], ["Dec", -2.0]],svg=document.querySelector('#buyMonth svg');
+const draw=()=>{const w=svg.clientWidth,h=300;if(!w)return;const s=w/12,y=v=>30+(20.1-v)*230/61.2,small=w<480;let o='';
+d.forEach(([m,v],i)=>{const a=y(Math.max(v,0)),b=y(Math.min(v,0)),c=i*s+s/2;o+=`<rect x="${c-s*.34}" y="${a}" width="${s*.68}" height="${b-a}" fill="${v>0?'#2F6FA8':'#C8372D'}"/><text class="lab" x="${c}" y="${v>0?a-6:b+16}" text-anchor="middle"${small?' style="font-size:11px"':''}>${v>0?'+':''}${small?Math.round(v):v.toFixed(1)}</text><text x="${c}" y="${v>0?y(0)+17:y(0)-7}" text-anchor="middle"${small?' style="font-size:11px"':''}>${m}</text>`});
+svg.innerHTML=o+`<path d="M0 ${y(0)}H${w}" stroke="#8A9AA3"/>`};
+new ResizeObserver(draw).observe(svg);
+}
+</script>
