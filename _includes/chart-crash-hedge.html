@@ -1,0 +1,27 @@
+<figure class="chart" id="crashHedge">
+<figcaption>Value of 100 invested, with a 40% market crash once every five years</figcaption>
+<p class="keys"><span class="kr">Hedged: 80% market, 20% asset N</span><span class="kc">Not hedged: 100% market</span></p>
+<div class="plot"><svg role="img" aria-label="After 20 years and four crashes, 100 grows to 312 for the hedged investor and 283 for the investor without a hedge. The unhedged investor is briefly ahead just before each crash."></svg><div class="tip" hidden></div></div>
+<p class="src">Hypothetical example, not actual returns. Shaded bands are crash years (3, 8, 13 and 18). Assumptions are listed below the chart.</p>
+</figure>
+<script>
+{
+const crash=[3,8,13,18],un=[100],he=[100];
+for(let t=1;t<=20;t++){const m=crash.includes(t)?-.4:.2125,n=.015-.5*(m-.09);un.push(un[t-1]*(1+m));he.push(he[t-1]*(1+.8*m+.2*n))}
+const fig=document.getElementById('crashHedge'),svg=fig.querySelector('svg'),tip=fig.querySelector('.tip');
+let w=0;const h=300,L=32,R=38,T=12,B=26,hi=350;
+const x=i=>L+i*(w-L-R)/20,y=v=>T+(hi-v)*(h-T-B)/hi;
+const line=(a,c)=>`<path fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" d="M${a.map((v,i)=>x(i)+' '+y(v)).join('L')}"/>`;
+const draw=()=>{w=svg.clientWidth;if(!w)return;let s='';
+crash.forEach(t=>s+=`<rect x="${x(t-1)}" y="${T}" width="${x(1)-x(0)}" height="${h-T-B}" fill="#C8372D" opacity=".1"/>`);
+for(let v=0;v<=300;v+=100)s+=`<path d="M${L} ${y(v)}H${w-R}" stroke="${v?'#E3E9E7':'#8A9AA3'}"/><text x="0" y="${y(v)+5}">${v}</text>`;
+for(let i=0;i<=20;i+=5)s+=`<text x="${x(i)}" y="${h-4}" text-anchor="middle">${i?'Year '+i:'Start'}</text>`;
+s+=line(un,'#C8372D')+line(he,'#2F6FA8');
+s+=`<text class="lab" x="${x(20)+7}" y="${y(he[20])+2}">${Math.round(he[20])}</text><text class="lab" x="${x(20)+7}" y="${y(un[20])+8}">${Math.round(un[20])}</text>`;
+s+='<path class="cur" stroke="#14283C" d=""/>';svg.innerHTML=s};
+new ResizeObserver(draw).observe(svg);
+const move=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(20,Math.round((e.clientX-b.left-L)/(w-L-R)*20)));
+svg.querySelector('.cur').setAttribute('d',`M${x(i)} ${T}V${h-B}`);tip.hidden=false;tip.textContent=`Year ${i}: hedged ${Math.round(he[i])}, not hedged ${Math.round(un[i])}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px'};
+svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{tip.hidden=true;svg.querySelector('.cur').setAttribute('d','')});
+}
+</script>

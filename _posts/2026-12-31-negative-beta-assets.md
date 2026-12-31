@@ -71,6 +71,35 @@ A negative-beta asset does this for a portfolio. In the example, if the market f
 
 Finance professor Aswath Damodaran [describes negative-beta investments](https://aswathdamodaran.blogspot.com/2009/02/can-betas-be-negative-and-other-well.html) in the same way: insurance that investors pay for by settling for a very low or even negative return. Put options on stocks, which gain when share prices fall, are one of his examples.
 
+## What happens when a crash comes every five years
+
+Suppose shares crash once every five years. One investor holds only the market. The other keeps 20% in asset N as a hedge.
+
+{% include chart-crash-hedge.html %}
+
+**The hedged investor finishes ahead, with 312 against 283.** In normal years the hedge costs money, so the unhedged line climbs faster and is even in front just before each crash. In each crash the hedged investor loses less, and has a smaller hole to climb out of. A 40% loss needs a 67% gain to recover. A 26.8% loss needs 37%.
+
+| | Hedged | Not hedged |
+| --- | --- | --- |
+| Return in a normal year | +16.1% | +21.25% |
+| Return in a crash year | -26.8% | -40.0% |
+| Simple average per year | 7.5% | **9.0%** |
+| Compound return per year | **5.9%** | 5.3% |
+
+The simple average still favours the investor without a hedge, as the CAPM says it should. What the investor keeps is the compound return, and large losses damage that most.
+
+**Assumptions.** The market returns 9% a year on average, as in the example above. It falls 40% in one year out of five, close to the KOSPI's [40.7% fall in 2008](https://topforeignstocks.com/indices/the-kospi-index-returns-by-year/), and gains 21.25% in the others. N follows its beta of -0.5 exactly: it loses 4.6% in a normal year and gains 26% in a crash. The portfolio is reset to 80/20 every year, with no costs or taxes.
+
+**The result depends on the size of the crash.** With a 30% crash and the same average return, the unhedged investor would finish ahead, 375 to 352. Holding 20% in cash instead of N would give 308, so part of the benefit comes from simply owning fewer shares.
+
+## What can play this role?
+
+{% include figure-hedge-assets.html %}
+
+Of the four, only the put option has a negative beta built into it. For the others, beta is an average of the past, and it is small. [Research on gold](https://econpapers.repec.org/RePEc:bla:finrev:v:45:y:2010:i:2:p:217-229) by Baur and Lucey found that it protects against extreme falls in shares, but that the effect is short-lived.
+
+Not every metal works this way. Copper is often treated as [a gauge of global industry](https://www.cmegroup.com/education/featured-reports/sp-500-versus-copper-seven-performance-drivers.html), and its price has tended to move in the same direction as shares. Its beta over the same period was about 0.8, clearly positive.
+
 ## Where the theory needs care
 
 - **Not all insurance has a negative beta.** A house fire has little to do with the stock market, so a home policy's market beta should be close to zero. An index put option is the closer match.
@@ -83,4 +112,4 @@ A negative-beta asset looks dominated only when it is judged alone. Investors ho
 
 ## Note
 
-The example uses a 4% risk-free rate, a 5% market premium and 20% volatility for both the market and asset N. It ignores taxes and trading costs. This is an explanation of a model, not a recommendation to buy or sell anything.
+The example uses a 4% risk-free rate, a 5% market premium and 20% volatility for both the market and asset N. The crash example uses the same average returns with larger swings. It ignores taxes and trading costs. This is an explanation of a model, not a recommendation to buy or sell anything.
