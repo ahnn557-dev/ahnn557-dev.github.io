@@ -1,2 +1,2 @@
-- {id: stocks, name: Stock market, description: Companies through filings and accounts}
+- {id: stocks, name: "Stock market, bond market", description: "Companies, share prices, bonds and yields"}
 - {id: economy, name: "Economy, politics and society", description: "Rates, prices and policy, and what they do to firms and households"}
