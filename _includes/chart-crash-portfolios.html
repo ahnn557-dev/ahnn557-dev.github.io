@@ -1,0 +1,22 @@
+<style>.keys .kg::before{background:#D9A92B}.keys .bar::before{height:12px;width:12px}</style>
+<figure class="chart" id="crashMix">
+<figcaption>Change in value from the peak in US shares to the low, percent</figcaption>
+<p class="keys"><span class="kc bar">100% shares</span><span class="kg bar">85% shares, 15% gold</span><span class="kr bar">60% shares, 15% gold, 25% Treasury bills</span></p>
+<div class="plot"><svg role="img" aria-label="2000 to 2003: shares only minus 33, with 15 percent gold minus 24, with gold and bills minus 14. 2007 to 2009: minus 53, minus 42, minus 28. Early 2020: minus 23, minus 20, minus 14. 2021 to 2022: minus 18, minus 16, minus 12."></svg><div class="tip" hidden></div></div>
+<p class="src">Calculated from monthly averages, without rebalancing, dividends, costs or taxes. Daily falls were deeper. Data: <a href="https://fred.stlouisfed.org/series/SPASTT01USM661N">OECD share prices</a> and <a href="https://fred.stlouisfed.org/series/TB3MS">3-month bill rates</a> on FRED, and <a href="https://db.nomics.world/IMF/PCPS">IMF gold prices</a>.</p>
+</figure>
+<script>
+{
+const rows=[['2000–03',-33.1,-24.4,-14.3],['2007–09',-53.3,-42.0,-28.1],['2020',-23.3,-19.5,-13.6],['2021–22',-17.5,-16.1,-11.5]],names=['100% shares','with 15% gold','with gold and bills'],col=['#C8372D','#D9A92B','#2F6FA8'];
+const fig=document.getElementById('crashMix'),svg=fig.querySelector('svg'),tip=fig.querySelector('.tip');
+let w=0;const h=300,L=34,T=28,B=22,lo=-60,y=v=>T+v/lo*(h-T-B);
+const draw=()=>{w=svg.clientWidth;if(!w)return;const g=(w-L)/4,b=Math.min(34,(g-14)/3);let s='';
+for(let v=0;v>=lo;v-=20)s+=`<path d="M${L} ${y(v)}H${w}" stroke="${v?'#E3E9E7':'#8A9AA3'}"/><text x="0" y="${y(v)+5}">${v?'−'+-v:0}</text>`;
+rows.forEach((r,i)=>{const c=L+g*(i+.5);s+=`<text class="lab" x="${c}" y="${T-10}" text-anchor="middle">${r[0]}</text>`;
+for(let k=0;k<3;k++){const x=c+(k-1.5)*b+1,W=b-2,e=y(r[k+1]);s+=`<path data-i="${i}" data-k="${k}" fill="${col[k]}" d="M${x} ${T}V${e-4}q0 4 4 4H${x+W-4}q4 0 4 -4V${T}Z"/><text class="lab" x="${x+W/2}" y="${e+15}" text-anchor="middle">${Math.round(-r[k+1])}</text>`}});
+svg.innerHTML=s};
+new ResizeObserver(draw).observe(svg);
+const move=e=>{const p=e.target.dataset;if(!p.k){tip.hidden=true;return}const r=rows[p.i];tip.hidden=false;tip.textContent=`${r[0]}, ${names[p.k]}: −${(-r[+p.k+1]).toFixed(1)}%`;const x=e.clientX-svg.getBoundingClientRect().left;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x-tip.offsetWidth/2))+'px'};
+svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>tip.hidden=true);
+}
+</script>

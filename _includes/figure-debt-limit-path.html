@@ -1,0 +1,15 @@
+<style>
+.path{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.path>div{border:1px solid var(--line);padding:14px 16px}.path .full{grid-column:1/-1;background:var(--paper);display:flex;gap:18px;align-items:center}
+.path svg{flex:none;width:96px;height:64px}.body .path p{margin:0;font-size:15px;line-height:1.5}.body .path .n{font-weight:700;font-size:17px}.path .long{border-top:4px solid var(--red)}.path .short{border-top:4px solid #2F6FA8}.path>.down{border:0;padding:0;grid-column:1/-1;text-align:center;color:var(--soft);line-height:1}
+.path ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.5}.path li+li{margin-top:4px}
+@media(max-width:560px){.path>div:not(.down){padding:12px}.body .path p,.path ol{font-size:14px}.path svg{width:72px;height:48px}}
+</style>
+<figure class="chart">
+<figcaption>How a higher debt limit reaches interest rates</figcaption>
+<div class="path">
+<div class="full"><svg viewBox="0 0 96 64" fill="none" aria-hidden="true"><path d="M4 60H92" stroke="#8A9AA3" stroke-width="2"/><g fill="#2F6FA8"><path d="M10 46H24V60H10ZM30 38H44V60H30ZM50 28H64V60H50ZM70 18H84V60H70Z"/></g><path d="M4 22H64" stroke="#8A9AA3" stroke-width="2" stroke-dasharray="4 4"/><path d="M4 8H92" stroke="#C8372D" stroke-width="3"/><path d="M36 20V12M32 15L36 11L40 15" stroke="#C8372D" stroke-width="2"/></svg><div><p class="n">Congress raises the limit</p><p>The Treasury can borrow again, and sells more debt.</p></div></div>
+<div class="down" aria-hidden="true">▼</div>
+<div class="short"><p class="n">Short-term yields</p><ol><li>Fear of a missed payment fades</li><li>More bills are sold</li><li>The Fed&#8217;s policy rate still leads</li></ol><p style="margin-top:8px"><strong>Small net effect</strong></p></div>
+<div class="long"><p class="n">10-year yields and longer</p><ol><li>Buyers must absorb more bonds</li><li>Investors worry about future inflation</li><li>They ask for a higher yield to wait</li></ol><p style="margin-top:8px"><strong>Upward pressure</strong></p></div>
+</div>
+</figure>

@@ -1,0 +1,25 @@
+<figure class="chart" id="limitYields">
+<figcaption>US Treasury yields since the last debt limit increase, percent, July 3, 2025 to December 29, 2026</figcaption>
+<p class="keys"><span class="kc">10-year</span><span class="kr">3-month</span></p>
+<div class="plot"><svg role="img" aria-label="On July 3, 2025, the 10-year yield was 4.35 percent and the 3-month yield 4.42 percent. On December 29, 2026, they were 5.07 and 4.47 percent. In between, the 3-month yield fell to about 3.6 percent while the 10-year yield never fell below 3.9 percent."></svg><div class="tip" hidden></div></div>
+<p class="src">Roughly weekly points. The limit was raised on July 4, 2025. Source: Federal Reserve data on FRED, <a href="https://fred.stlouisfed.org/series/DGS10">10-year</a> and <a href="https://fred.stlouisfed.org/series/DGS3MO">3-month</a>.</p>
+</figure>
+<script>
+{
+const rows=[["2025-07-03",4.42,4.35],["2025-07-11",4.41,4.43],["2025-07-18",4.4,4.44],["2025-07-25",4.42,4.4],["2025-08-01",4.35,4.23],["2025-08-08",4.32,4.27],["2025-08-15",4.3,4.33],["2025-08-22",4.27,4.26],["2025-08-29",4.23,4.23],["2025-09-08",4.1,4.05],["2025-09-15",4.06,4.05],["2025-09-22",4.0,4.15],["2025-09-29",4.04,4.15],["2025-10-06",4.02,4.18],["2025-10-14",4.02,4.03],["2025-10-21",3.96,3.98],["2025-10-28",3.89,3.99],["2025-11-04",3.96,4.1],["2025-11-12",3.95,4.08],["2025-11-19",3.95,4.13],["2025-11-26",3.92,4.0],["2025-12-04",3.71,4.11],["2025-12-11",3.66,4.14],["2025-12-18",3.62,4.12],["2025-12-26",3.64,4.14],["2026-01-05",3.64,4.17],["2026-01-12",3.67,4.19],["2026-01-20",3.7,4.3],["2026-01-27",3.67,4.24],["2026-02-03",3.69,4.28],["2026-02-10",3.69,4.16],["2026-02-18",3.7,4.09],["2026-02-25",3.69,4.05],["2026-03-04",3.71,4.09],["2026-03-11",3.71,4.21],["2026-03-18",3.73,4.26],["2026-03-25",3.73,4.33],["2026-04-01",3.7,4.33],["2026-04-08",3.69,4.29],["2026-04-15",3.71,4.29],["2026-04-22",3.69,4.3],["2026-04-29",3.68,4.42],["2026-05-06",3.69,4.36],["2026-05-13",3.69,4.46],["2026-05-20",3.65,4.57],["2026-05-28",3.69,4.45],["2026-06-04",3.78,4.47],["2026-06-11",3.78,4.45],["2026-06-18",3.83,4.46],["2026-06-26",3.83,4.38],["2026-07-06",3.87,4.48],["2026-07-13",3.89,4.62],["2026-07-20",3.86,4.6],["2026-07-27",3.96,4.65],["2026-08-03",3.91,4.7],["2026-08-10",3.89,4.72],["2026-08-17",3.87,4.72],["2026-08-24",3.87,4.7],["2026-08-31",3.91,4.75],["2026-09-08",3.94,4.8],["2026-09-15",4.11,5.0],["2026-09-22",4.16,4.96],["2026-09-29",4.25,5.26],["2026-10-06",4.21,5.27],["2026-10-14",4.28,5.19],["2026-10-21",4.25,5.13],["2026-10-28",4.18,5.05],["2026-11-04",4.21,4.9],["2026-11-12",4.32,5.1],["2026-11-19",4.34,5.04],["2026-11-27",4.35,4.94],["2026-12-04",4.34,5.01],["2026-12-11",4.37,4.88],["2026-12-18",4.42,4.98],["2026-12-28",4.5,5.04],["2026-12-29",4.47,5.07]];
+const fig=document.getElementById('limitYields'),svg=fig.querySelector('svg'),tip=fig.querySelector('.tip');
+let w=0;const h=300,L=32,R=42,T=12,B=26,lo=3,hi=5.5,d=s=>Date.parse(s),a=d(rows[0][0]),z=d(rows.at(-1)[0]);
+const x=i=>L+(d(rows[i][0])-a)/(z-a)*(w-L-R),y=v=>T+(hi-v)*(h-T-B)/(hi-lo);
+const line=(k,c)=>`<path fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" d="M${rows.map((r,i)=>x(i)+' '+y(r[k])).join('L')}"/>`;
+const draw=()=>{w=svg.clientWidth;if(!w)return;let s='';
+for(let v=3;v<=5.5;v+=.5)s+=`<path d="M${L} ${y(v)}H${w-R}" stroke="${v>3?'#E3E9E7':'#8A9AA3'}"/><text x="0" y="${y(v)+5}">${v.toFixed(1)}</text>`;
+[['2025-07-03','Jul 2025'],['2026-01-01','Jan 2026'],['2026-07-01','Jul 2026']].forEach((q,i)=>s+=`<text x="${L+(d(q[0])-a)/(z-a)*(w-L-R)}" y="${h-4}" text-anchor="${i?'middle':'start'}">${q[1]}</text>`);
+s+=line(1,'#2F6FA8')+line(2,'#C8372D');const e=rows.length-1;
+s+=`<text class="lab" x="${x(e)+7}" y="${y(rows[e][2])+4}">${rows[e][2]}</text><text class="lab" x="${x(e)+7}" y="${y(rows[e][1])+4}">${rows[e][1]}</text>`;
+s+='<path class="cur" stroke="#14283C" d=""/>';svg.innerHTML=s};
+new ResizeObserver(draw).observe(svg);
+const move=e=>{const p=e.clientX-svg.getBoundingClientRect().left;let i=0;rows.forEach((r,j)=>{if(Math.abs(x(j)-p)<Math.abs(x(i)-p))i=j});const r=rows[i];
+svg.querySelector('.cur').setAttribute('d',`M${x(i)} ${T}V${h-B}`);tip.hidden=false;tip.textContent=`${r[0]}: 10-year ${r[2].toFixed(2)}, 3-month ${r[1].toFixed(2)}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px'};
+svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{tip.hidden=true;svg.querySelector('.cur').setAttribute('d','')});
+}
+</script>
