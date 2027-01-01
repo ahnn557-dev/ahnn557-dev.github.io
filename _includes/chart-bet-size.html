@@ -1,0 +1,26 @@
+<figure class="chart" id="betSize">
+<figcaption>Typical (median) value of 100 after 100 bets, by share of money staked each time</figcaption>
+<p class="keys"><span class="kr">Median result</span><span class="kc">Starting money: 100</span></p>
+<div class="plot"><svg role="img" aria-label="With a coin that wins 60% of the time, the median result rises from 100 at no stake to 749 at a 20% stake, then falls. It drops below the starting 100 at stakes above about 39%."></svg><div class="tip" hidden></div></div>
+<p class="src">Calculated, not simulated. The coin wins 60% of the time and pays even money. The median case is 60 wins and 40 losses.</p>
+</figure>
+<script>
+{
+const med=f=>100*Math.pow(1+f,60)*Math.pow(1-f,40),fs=Array.from({length:61},(_,i)=>i/100);
+const fig=document.getElementById('betSize'),svg=fig.querySelector('svg'),tip=fig.querySelector('.tip');
+let w=0;const h=300,L=32,R=14,T=24,B=26,hi=800;
+const x=f=>L+f/.6*(w-L-R),y=v=>T+(hi-v)*(h-T-B)/hi;
+const draw=()=>{w=svg.clientWidth;if(!w)return;let s='';
+for(let v=0;v<=800;v+=200)s+=`<path d="M${L} ${y(v)}H${w-R}" stroke="${v?'#E3E9E7':'#8A9AA3'}"/><text x="0" y="${y(v)+5}">${v}</text>`;
+for(let i=0;i<=6;i++)s+=`<text x="${x(i/10)}" y="${h-4}" text-anchor="middle">${i*10}%</text>`;
+s+=`<path d="M${L} ${y(100)}H${w-R}" stroke="#C8372D" stroke-width="2" stroke-dasharray="5 4"/>`;
+s+=`<path fill="none" stroke="#2F6FA8" stroke-width="2.5" stroke-linejoin="round" d="M${fs.map(f=>x(f)+' '+y(med(f))).join('L')}"/>`;
+s+=`<circle cx="${x(.2)}" cy="${y(med(.2))}" r="5" fill="#2F6FA8"/><text class="lab" x="${x(.2)}" y="${y(med(.2))-11}" text-anchor="middle">Kelly stake, 20%: 749</text>`;
+s+=`<circle cx="${x(.4)}" cy="${y(med(.4))}" r="5" fill="#C8372D"/><text class="lab" x="${x(.4)}" y="${y(100)-12}">Twice Kelly: 78</text>`;
+s+='<path class="cur" stroke="#14283C" d=""/>';svg.innerHTML=s};
+new ResizeObserver(draw).observe(svg);
+const move=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(60,Math.round((e.clientX-b.left-L)/(w-L-R)*60))),v=med(i/100);
+svg.querySelector('.cur').setAttribute('d',`M${x(i/100)} ${T}V${h-B}`);tip.hidden=false;tip.textContent=`Stake ${i}%: ${v<1?'less than 1':Math.round(v)}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i/100)-tip.offsetWidth/2))+'px'};
+svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{tip.hidden=true;svg.querySelector('.cur').setAttribute('d','')});
+}
+</script>
