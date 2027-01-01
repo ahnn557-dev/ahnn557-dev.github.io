@@ -1,0 +1,23 @@
+<figure class="chart" id="chipPV">
+<figcaption>Korean semiconductor exports, January 2025 to November 2026 (2025 average = 100)</figcaption>
+<p class="keys"><span class="kc">Value in dollars</span><span class="kr">Volume shipped</span></p>
+<div class="plot"><svg role="img" aria-label="By November 2026 the dollar value of chip exports was 443 on an index where the 2025 average is 100. The volume index was 146."></svg><div class="tip" hidden></div></div>
+<p class="src">Source: Bank of Korea <a href="https://ecos.bok.or.kr">ECOS</a>, export value index (403Y001) and export volume index (403Y002), semiconductors, rebased.</p>
+</figure>
+<script>
+{
+const rows=[["2025-01",70,78],["2025-02",66,76],["2025-03",90,102],["2025-04",80,89],["2025-05",96,104],["2025-06",104,113],["2025-07",102,105],["2025-08",105,108],["2025-09",115,117],["2025-10",109,96],["2025-11",120,97],["2025-12",145,115],["2026-01",143,93],["2026-02",176,108],["2026-03",230,120],["2026-04",223,100],["2026-05",261,108],["2026-06",314,127],["2026-07",287,109],["2026-08",328,120],["2026-09",424,153],["2026-10",397,134],["2026-11",443,146]];
+const fig=document.getElementById('chipPV'),svg=fig.querySelector('svg'),tip=fig.querySelector('.tip'),N=rows.length-1;
+let w=0;const h=300,L=34,R=40,T=14,B=26,hi=Math.ceil(Math.max(...rows.map(r=>r[1]))/100)*100;
+const x=i=>L+i*(w-L-R)/N,y=v=>T+(hi-v)*(h-T-B)/hi;
+const line=(k,c)=>`<path fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" d="M${rows.map((r,i)=>x(i)+' '+y(r[k])).join('L')}"/><text class="lab" x="${x(N)+7}" y="${y(rows[N][k])+5}">${rows[N][k]}</text>`;
+const draw=()=>{w=svg.clientWidth;if(!w)return;let s='';
+for(let v=0;v<=hi;v+=100)s+=`<path d="M${L} ${y(v)}H${w-R}" stroke="${v?'#E3E9E7':'#8A9AA3'}"/><text x="0" y="${y(v)+5}">${v}</text>`;
+rows.forEach((r,i)=>{const q={'2025-01':'Jan 2025','2025-07':'Jul','2026-01':'Jan 2026','2026-07':'Jul'}[r[0]];if(q)s+=`<text x="${x(i)}" y="${h-4}" text-anchor="${i?'middle':'start'}">${q}</text>`});
+svg.innerHTML=s+line(1,'#C8372D')+line(2,'#2F6FA8')+'<path class="cur" stroke="#14283C" d=""/>'};
+new ResizeObserver(draw).observe(svg);
+const move=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(N,Math.round((e.clientX-b.left-L)/(w-L-R)*N))),r=rows[i];
+svg.querySelector('.cur').setAttribute('d',`M${x(i)} ${T}V${h-B}`);tip.hidden=false;tip.textContent=`${r[0]}: value ${r[1]}, volume ${r[2]}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px'};
+svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{tip.hidden=true;svg.querySelector('.cur').setAttribute('d','')});
+}
+</script>
