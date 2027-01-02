@@ -1,0 +1,16 @@
+<style>
+.odds{display:grid;gap:12px;margin-top:14px}.odds>div{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center}
+.body .odds p{margin:0;font-size:15px;line-height:1.4}.odds .bar{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}.odds .bar::before{content:"";width:calc(var(--v)*2.9%);height:22px;background:#2F6FA8}.odds .r::before{background:#C8372D}
+@media(max-width:760px){.odds>div{grid-template-columns:1fr;gap:3px}}
+</style>
+<figure class="chart">
+<figcaption>Chance of finishing first among 163 teams</figcaption>
+<div class="odds">
+<div><p>Average skill, average risk</p><div class="bar" style="--v:0.6">0.6%</div></div>
+<div><p>Modest skill (+0.5)</p><div class="bar" style="--v:2.1">2.1%</div></div>
+<div><p>Strong skill (+1)</p><div class="bar" style="--v:5.9">5.9%</div></div>
+<div><p>Exceptional skill (+2)</p><div class="bar" style="--v:26.6">26.6%</div></div>
+<div><p>No skill, double the risk, lower expected return</p><div class="bar r" style="--v:5.1">5.1%</div></div>
+</div>
+<p class="src">Hypothetical one-year contest, 400,000 simulated rounds. Every other team has average skill and independent results. The assumptions are in the note at the end.</p>
+</figure>
